@@ -25,8 +25,10 @@
                         brand: {
                             50: '#f0fdfa',
                             100: '#ccfbf1',
+                            200: '#99f6e4',
                             500: '#14b8a6', // Teal
                             600: '#0d9488',
+                            700: '#0f766e',
                             900: '#134e4a',
                         }
                     },
@@ -37,7 +39,7 @@
                     keyframes: {
                         breathe: {
                             '0%, 100%': { transform: 'scale(1)', opacity: '0.6' },
-                            '50%': { transform: 'scale(1.3)', opacity: '1' },
+                            '50%': { transform: 'scale(1.25)', opacity: '1' },
                         },
                         fadeIn: {
                             '0%': { opacity: '0', transform: 'translateY(10px)' },
@@ -105,10 +107,10 @@
 </head>
 <body class="h-screen flex flex-col font-sans">
 
-    <!-- Toast Notifications Container -->
+    <!-- Contenedor de Notificaciones Toast -->
     <div id="toast-container"></div>
 
-    <!-- Navigation Bar -->
+    <!-- Barra de Navegación principal -->
     <nav id="main-nav" class="bg-white shadow-sm border-b border-slate-100 hidden z-40 sticky top-0">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
@@ -117,19 +119,27 @@
                         <i class="fa-solid fa-leaf text-brand-500 text-xl animate-pulse"></i>
                         <span class="font-bold text-xl text-slate-800 tracking-tight">Equilibra</span>
                     </div>
-                    <!-- Cloud Status Indicator -->
+                    <!-- Indicador de estado de sincronización -->
                     <div id="cloud-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 transition-all duration-300">
                         <i class="fa-solid fa-cloud"></i>
                         <span id="cloud-status-text">Conectando...</span>
                     </div>
                 </div>
-                <!-- Desktop Menu -->
-                <div class="hidden sm:flex sm:items-center sm:space-x-4">
-                    <button onclick="navigate('dashboard')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="dashboard">Inicio</button>
-                    <button onclick="navigate('tasks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="tasks">Tareas</button>
-                    <button onclick="navigate('breaks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="breaks">Pausas</button>
-                    <button onclick="navigate('journal')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="journal">Reflexión</button>
-                    <button onclick="logout()" class="text-slate-400 hover:text-red-500 p-2 rounded-xl text-sm font-medium transition" title="Cerrar sesión">
+                <!-- Menú de Escritorio -->
+                <div class="hidden sm:flex sm:items-center sm:space-x-2">
+                    <button onclick="navigate('dashboard')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="dashboard">
+                        <i class="fa-solid fa-house-user mr-1"></i> Dashboard
+                    </button>
+                    <button onclick="navigate('tasks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="tasks">
+                        <i class="fa-solid fa-list-check mr-1"></i> Organizador
+                    </button>
+                    <button onclick="navigate('breaks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="breaks">
+                        <i class="fa-solid fa-spa mr-1"></i> Pausas Activas
+                    </button>
+                    <button onclick="navigate('journal')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="journal">
+                        <i class="fa-solid fa-feather mr-1"></i> Reflexión
+                    </button>
+                    <button onclick="logout()" class="text-slate-400 hover:text-red-500 p-2 rounded-xl text-sm font-medium transition ml-4" title="Cerrar sesión">
                         <i class="fa-solid fa-right-from-bracket text-lg"></i>
                     </button>
                 </div>
@@ -137,34 +147,42 @@
                     <button onclick="logout()" class="text-slate-400 hover:text-red-500 p-2 transition" title="Cerrar sesión">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
-                    <!-- Mobile menu button -->
+                    <!-- Botón menú móvil -->
                     <button onclick="toggleMobileMenu()" class="text-slate-500 hover:text-slate-700 p-2">
                         <i class="fa-solid fa-bars text-xl"></i>
                     </button>
                 </div>
             </div>
         </div>
-        <!-- Mobile Menu -->
+        <!-- Menú Móvil -->
         <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-slate-100 absolute w-full z-50 shadow-lg">
             <div class="px-2 pt-2 pb-3 space-y-1">
-                <button onclick="navigate('dashboard'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Inicio</button>
-                <button onclick="navigate('tasks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Tareas</button>
-                <button onclick="navigate('breaks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Pausas</button>
-                <button onclick="navigate('journal'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Reflexión</button>
+                <button onclick="navigate('dashboard'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-house-user mr-2 text-brand-500"></i> Dashboard
+                </button>
+                <button onclick="navigate('tasks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-list-check mr-2 text-brand-500"></i> Organizador de Tareas
+                </button>
+                <button onclick="navigate('breaks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-spa mr-2 text-brand-500"></i> Pausas Activas
+                </button>
+                <button onclick="navigate('journal'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">
+                    <i class="fa-solid fa-feather mr-2 text-brand-500"></i> Reflexión
+                </button>
             </div>
         </div>
     </nav>
 
     <main class="flex-grow overflow-y-auto relative">
         
-        <!-- Onboarding / Cloud Login View -->
+        <!-- Vista de Login y Onboarding seguro -->
         <section id="login-view" class="view-section active h-full flex items-center justify-center bg-gradient-to-br from-brand-50 to-slate-100 px-4">
             <div class="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 border border-slate-100 animate-fade-in">
                 <div class="mx-auto bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
                     <i class="fa-solid fa-leaf text-brand-600 text-3xl"></i>
                 </div>
                 <h1 class="text-3xl font-bold text-slate-800 mb-2 text-center">Equilibra</h1>
-                <p class="text-slate-500 mb-6 text-center text-sm">Tu espacio seguro en la nube para gestionar estudio, trabajo y salud mental.</p>
+                <p class="text-slate-500 mb-6 text-center text-sm">Tu espacio seguro para balancear tus estudios, tu trabajo y tu paz mental en la nube.</p>
                 
                 <div class="space-y-4">
                     <div>
@@ -189,7 +207,7 @@
 
                     <div class="bg-brand-50 rounded-xl p-3 text-xs text-brand-900 border border-brand-100 flex gap-2">
                         <i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i>
-                        <span><strong>¿Es tu primera vez?</strong> Solo escribe un usuario y PIN nuevos. Se crearán automáticamente en la nube para que accedas desde cualquier lugar.</span>
+                        <span><strong>¿Es tu primera vez?</strong> Escribe un usuario y PIN que recuerdes. Se registrarán automáticamente para que entres desde tu celular u otra PC.</span>
                     </div>
 
                     <button id="login-button" onclick="login()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 rounded-xl transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
@@ -200,86 +218,285 @@
             </div>
         </section>
 
-        <!-- Dashboard / Home View -->
+        <!-- DASHBOARD PRINCIPAL CON HORARIOS Y CALENDARIO -->
         <section id="dashboard-view" class="view-section max-w-6xl mx-auto px-4 py-8">
             <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h1 class="text-3xl font-bold text-slate-800" id="welcome-message">¡Hola!</h1>
-                    <p class="text-slate-500 mt-1">Hoy es un excelente momento para encontrar tu balance.</p>
+                    <p class="text-slate-500 mt-1">Hoy es un excelente momento para coordinar tu día y regular el estrés.</p>
                 </div>
                 <div class="bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
                     <span class="text-sm font-medium text-slate-600">¿Nivel de estrés hoy?</span>
                     <div class="flex gap-2">
-                        <button onclick="setMood('bajo')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="bajo" title="Bajo estrés">😌</button>
-                        <button onclick="setMood('medio')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="medio" title="Estrés moderado">😐</button>
-                        <button onclick="setMood('alto')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="alto" title="Alto estrés">😫</button>
+                        <button onclick="setMood('bajo')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1.5 rounded-xl" data-val="bajo" title="Bajo estrés">😌 Bajo</button>
+                        <button onclick="setMood('medio')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1.5 rounded-xl" data-val="medio" title="Estrés moderado">😐 Medio</button>
+                        <button onclick="setMood('alto')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1.5 rounded-xl" data-val="alto" title="Alto estrés">😫 Alto</button>
                     </div>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Resumen Tareas -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-brand-300 transition" onclick="navigate('tasks')">
-                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-list-check"></i>
+            <!-- Panel de Control Rápido: Actividades Hechas & Progreso -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-square-check"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-slate-800">Tareas Pendientes</h3>
-                    <p class="text-3xl font-bold text-slate-800 mt-2 animate-pulse" id="task-count">0</p>
-                    <p class="text-sm text-slate-500 mt-1">Organiza tu día paso a paso y alivia tu mente.</p>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Actividades Hechas</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stats-completed-count">0 / 0</p>
+                    </div>
                 </div>
 
-                <!-- Resumen Pausas -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-brand-300 transition" onclick="navigate('breaks')">
-                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-spa"></i>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4">
+                    <div class="w-12 h-12 bg-teal-100 text-teal-600 rounded-2xl flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-chart-pie"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-slate-800">Pausas Activas</h3>
-                    <p class="text-sm text-slate-600 mt-2">¿Saturación mental o cansancio físico? Dedica 1 minuto a respirar o estirarte.</p>
-                    <span class="inline-block mt-3 text-brand-600 text-sm font-medium">Ir a pausas &rarr;</span>
+                    <div class="flex-grow">
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Porcentaje Completado</p>
+                        <div class="flex items-center gap-2 mt-1">
+                            <div class="w-full bg-slate-100 rounded-full h-2.5">
+                                <div id="stats-progress-bar" class="bg-brand-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <span class="text-sm font-bold text-slate-700" id="stats-progress-percent">0%</span>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Resumen Reflexión -->
-                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-purple-300 transition" onclick="navigate('journal')">
-                    <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
-                        <i class="fa-solid fa-book-journal-whills"></i>
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4 cursor-pointer hover:border-brand-200 transition" onclick="navigate('tasks')">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-tasks"></i>
                     </div>
-                    <h3 class="text-lg font-semibold text-slate-800">Diario</h3>
-                    <p class="text-sm text-slate-600 mt-2">Expresa tus pensamientos. Escribir reduce notablemente la carga mental.</p>
-                    <span class="inline-block mt-3 text-purple-600 text-sm font-medium">Escribir ahora &rarr;</span>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tareas Pendientes</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stats-pending-tasks">0</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex items-center gap-4 cursor-pointer hover:border-purple-200 transition" onclick="navigate('journal')">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-2xl flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Reflexiones</p>
+                        <p class="text-2xl font-bold text-slate-800" id="stats-journal-count">0</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Motivación y Consejos para Multitasking -->
-            <div class="mt-8 bg-gradient-to-r from-brand-600 to-teal-800 rounded-3xl p-8 text-white shadow-lg relative overflow-hidden">
-                <i class="fa-solid fa-quote-left text-7xl opacity-10 absolute -bottom-4 right-4"></i>
-                <div class="relative z-10 max-w-3xl">
-                    <span class="bg-brand-500 text-xs px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Consejo de Bienestar</span>
-                    <p class="text-lg md:text-xl font-medium italic mt-4">"No tienes que hacerlo todo hoy. Haz lo que puedas, con lo que tengas, donde estés. Descansar y poner límites saludables también es parte de ser productivo."</p>
-                    <p class="text-xs text-brand-100 mt-4 opacity-80">&mdash; Equilibra, tu aliado en el balance de vida.</p>
+            <!-- GRID PRINCIPAL DE PLANIFICACIÓN -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- COLUMNA 1 y 2: Calendario y Actividades -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- CALENDARIO SEMANAL INTERACTIVO -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-alt text-brand-600 text-xl"></i>
+                                <h3 class="text-lg font-bold text-slate-800">Planificador y Calendario Semanal</h3>
+                            </div>
+                            <button onclick="openAddEventModal()" class="bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-semibold py-2 px-3 rounded-xl transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus-circle"></i> Nuevo Evento
+                            </button>
+                        </div>
+                        
+                        <p class="text-xs text-slate-400 mb-4">Selecciona un día de la semana para organizar tus compromisos, clases u horarios laborales de ese día específico.</p>
+
+                        <!-- Selector de Días de la Semana -->
+                        <div class="grid grid-cols-7 gap-1 md:gap-2 mb-6">
+                            <button onclick="selectCalendarDay('Lunes')" id="day-btn-Lunes" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Lun</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Martes')" id="day-btn-Martes" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Mar</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Miercoles')" id="day-btn-Miercoles" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Mié</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Jueves')" id="day-btn-Jueves" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Jue</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Viernes')" id="day-btn-Viernes" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Vie</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Sabado')" id="day-btn-Sabado" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Sáb</span>
+                            </button>
+                            <button onclick="selectCalendarDay('Domingo')" id="day-btn-Domingo" class="day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none">
+                                <span class="block text-xs font-normal opacity-70">Dom</span>
+                            </button>
+                        </div>
+
+                        <!-- Lista de actividades para el día seleccionado -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="text-sm font-bold text-slate-700">Actividades programadas para el <span id="selected-day-label" class="text-brand-600">Lunes</span>:</h4>
+                                <span id="selected-day-count" class="text-xs bg-slate-100 px-2 py-1 rounded-lg font-medium text-slate-500">0 actividades</span>
+                            </div>
+                            
+                            <div id="day-activities-container" class="space-y-2 max-h-60 overflow-y-auto pr-1">
+                                <!-- Las actividades se dibujan dinámicamente aquí -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GESTOR DE HORARIOS DE TRABAJO Y UNIVERSIDAD -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                            <div class="flex items-center gap-2">
+                                <i class="fa-solid fa-clock-rotate-left text-teal-600 text-xl"></i>
+                                <h3 class="text-lg font-bold text-slate-800">Configuración de Horarios Fijos Semanales</h3>
+                            </div>
+                            <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full font-medium">Estudio & Trabajo en Armonía</span>
+                        </div>
+                        
+                        <p class="text-xs text-slate-500 mb-6">Declara tus horas fijas para identificar cuándo estás ocupado y planificar mejor tus descansos mentales y estudio libre.</p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Horario Laboral -->
+                            <div class="bg-amber-50/50 border border-amber-100 rounded-2xl p-5">
+                                <h4 class="text-sm font-bold text-amber-900 flex items-center gap-2 mb-3">
+                                    <i class="fa-solid fa-briefcase"></i> Horario de Trabajo
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase">Hora Inicio</label>
+                                            <input type="time" id="work-start" onchange="saveFixedSchedule()" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-brand-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase">Hora Fin</label>
+                                            <input type="time" id="work-end" onchange="saveFixedSchedule()" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-brand-500">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Días de Jornada Laboral</label>
+                                        <div class="flex flex-wrap gap-1">
+                                            <button onclick="toggleScheduleDay('work', 'Lu')" id="work-day-Lu" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">L</button>
+                                            <button onclick="toggleScheduleDay('work', 'Ma')" id="work-day-Ma" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">M</button>
+                                            <button onclick="toggleScheduleDay('work', 'Mi')" id="work-day-Mi" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">M</button>
+                                            <button onclick="toggleScheduleDay('work', 'Ju')" id="work-day-Ju" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">J</button>
+                                            <button onclick="toggleScheduleDay('work', 'Vi')" id="work-day-Vi" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">V</button>
+                                            <button onclick="toggleScheduleDay('work', 'Sa')" id="work-day-Sa" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">S</button>
+                                            <button onclick="toggleScheduleDay('work', 'Do')" id="work-day-Do" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">D</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Horario Universitario -->
+                            <div class="bg-blue-50/50 border border-blue-100 rounded-2xl p-5">
+                                <h4 class="text-sm font-bold text-blue-900 flex items-center gap-2 mb-3">
+                                    <i class="fa-solid fa-graduation-cap"></i> Horario de Universidad
+                                </h4>
+                                <div class="space-y-3">
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase">Hora Inicio</label>
+                                            <input type="time" id="univ-start" onchange="saveFixedSchedule()" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-brand-500">
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] font-bold text-slate-400 uppercase">Hora Fin</label>
+                                            <input type="time" id="univ-end" onchange="saveFixedSchedule()" class="w-full bg-white border border-slate-200 rounded-lg p-2 text-xs focus:ring-1 focus:ring-brand-500">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-slate-400 uppercase mb-1">Días de Clases</label>
+                                        <div class="flex flex-wrap gap-1">
+                                            <button onclick="toggleScheduleDay('univ', 'Lu')" id="univ-day-Lu" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">L</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Ma')" id="univ-day-Ma" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">M</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Mi')" id="univ-day-Mi" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">M</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Ju')" id="univ-day-Ju" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">J</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Vi')" id="univ-day-Vi" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">V</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Sa')" id="univ-day-Sa" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">S</button>
+                                            <button onclick="toggleScheduleDay('univ', 'Do')" id="univ-day-Do" class="px-2 py-1 rounded-md text-[10px] font-semibold border transition">D</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Indicadores de Resumen Rápido -->
+                        <div id="schedule-summary-box" class="mt-4 p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 flex flex-wrap gap-4 items-center">
+                            <span class="font-medium">Resumen Activo:</span>
+                            <span id="summary-work-tag" class="hidden"><i class="fa-solid fa-briefcase text-amber-500 mr-1"></i> Trabajo: <strong id="summary-work-text"></strong></span>
+                            <span id="summary-univ-tag" class="hidden"><i class="fa-solid fa-graduation-cap text-blue-500 mr-1"></i> Universidad: <strong id="summary-univ-text"></strong></span>
+                            <span id="summary-empty-text" class="italic text-slate-400">Introduce tus horarios fijos para ver el resumen de tu jornada.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMNA 3: Consejos de Equilibrio y Recursos de Ayuda -->
+                <div class="space-y-6">
+                    
+                    <!-- Motivación y Consejos para Multitasking -->
+                    <div class="bg-gradient-to-br from-brand-600 to-teal-800 rounded-3xl p-6 text-white shadow-lg relative overflow-hidden">
+                        <i class="fa-solid fa-quote-left text-7xl opacity-10 absolute -bottom-4 right-4"></i>
+                        <div class="relative z-10">
+                            <span class="bg-brand-500 text-xs px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Estrategia Antiestrés</span>
+                            <p class="text-md font-medium italic mt-4 leading-relaxed">"La clave no es sobrecargar el calendario, sino estructurar bloques claros de desconexión. Respeta tus pausas tanto como tus reuniones de trabajo o exámenes."</p>
+                            <p class="text-[10px] text-brand-100 mt-4 opacity-80">&mdash; Equilibra, tu mentor de salud mental diaria.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta para Acceso Rápido a Respiración -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 text-center">
+                        <div class="mx-auto w-12 h-12 bg-teal-50 text-teal-600 rounded-full flex items-center justify-center text-xl mb-3">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-800 text-sm">¿Te sientes sobrepasado justo ahora?</h4>
+                        <p class="text-xs text-slate-500 mt-1 mb-4">Un minuto de respiración guiada reduce la frecuencia cardíaca y aclara tus ideas de inmediato.</p>
+                        <button onclick="navigate('breaks')" class="w-full bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold py-2.5 rounded-xl transition shadow-md">
+                            Iniciar Respiración Guiada
+                        </button>
+                    </div>
+
+                    <!-- Recursos de Salud Mental Rápida -->
+                    <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                        <h4 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-handshake-angle text-teal-600"></i> Recursos de Apoyo
+                        </h4>
+                        <ul class="space-y-2.5 text-xs text-slate-600">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle text-[6px] text-brand-500 mt-1.5 shrink-0"></i>
+                                <span><strong>Pausa cada 90 minutos:</strong> El cerebro pierde eficiencia tras periodos prolongados de sobrecarga cognitiva.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle text-[6px] text-brand-500 mt-1.5 shrink-0"></i>
+                                <span><strong>Método Brain Dump:</strong> Vuelca todos tus pensamientos agobiantes en la sección de Reflexión antes de dormir para un descanso reparador.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle text-[6px] text-brand-500 mt-1.5 shrink-0"></i>
+                                <span><strong>Regla de Prioridad Única:</strong> Elige solo 1 actividad crítica de estudio y 1 de trabajo al día. Lo demás es secundario.</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Tasks View -->
+        <!-- Organizador de Tareas -->
         <section id="tasks-view" class="view-section max-w-4xl mx-auto px-4 py-8">
-            <h2 class="text-2xl font-bold text-slate-800 mb-6">Organizador de Tareas</h2>
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Organizador de Tareas Generales</h2>
+            <p class="text-sm text-slate-500 mb-6">Lista aquí todas tus responsabilidades y tacha las que completes. Esto te dará un control total y alivio mental progresivo.</p>
             
-            <!-- Add Task Form -->
+            <!-- Formulario de Tareas -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
                 <div class="flex flex-col md:flex-row gap-4">
-                    <input type="text" id="new-task-input" placeholder="Ej. Terminar entrega de física, revisar correos laborales..." class="flex-grow px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                    <input type="text" id="new-task-input" placeholder="Ej. Presentar reporte de ventas, entregar avance de proyecto, comprar víveres..." class="flex-grow px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
                     <select id="new-task-category" class="px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
                         <option value="estudio">📚 Estudio</option>
                         <option value="trabajo">💼 Trabajo</option>
                         <option value="personal">🏠 Personal</option>
                     </select>
                     <button onclick="addTask()" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-md hover:shadow-lg">
-                        <i class="fa-solid fa-plus"></i> Agregar
+                        <i class="fa-solid fa-plus"></i> Agregar Tarea
                     </button>
                 </div>
             </div>
 
-            <!-- Task Lists -->
+            <!-- Listas de Tareas -->
             <div class="space-y-6">
                 <!-- Pendientes -->
                 <div>
@@ -294,7 +511,7 @@
                 <!-- Completadas -->
                 <div class="pt-6 border-t border-slate-200">
                     <h3 class="text-lg font-semibold text-slate-500 mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-slate-400"></i> Completadas
+                        <i class="fa-solid fa-circle-check text-slate-400"></i> Completadas recientemente
                     </h3>
                     <div id="completed-tasks-container" class="space-y-3 opacity-70">
                         <!-- Generado dinámicamente -->
@@ -303,19 +520,19 @@
             </div>
         </section>
 
-        <!-- Breaks View -->
+        <!-- Vista de Pausas Activas -->
         <section id="breaks-view" class="view-section max-w-4xl mx-auto px-4 py-8">
             <div class="text-center mb-10">
                 <h2 class="text-3xl font-bold text-slate-800 mb-3">Pausas Activas y Relajación</h2>
-                <p class="text-slate-600 max-w-2xl mx-auto">Desconectar unos minutos mejorará tu concentración y reducirá la tensión física de estudiar y trabajar de forma simultánea.</p>
+                <p class="text-slate-600 max-w-2xl mx-auto">Tener una doble jornada (estudiar y trabajar) fatiga el cuerpo y la mente de forma simultánea. Dedicar unos pocos minutos a respirar o estirarte aumenta el bienestar.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                 
                 <!-- Respiración Guiada -->
                 <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col items-center text-center">
-                    <h3 class="text-xl font-bold text-slate-800 mb-2">Respiración Guiada</h3>
-                    <p class="text-sm text-slate-500 mb-8">Sigue el círculo: Inhala cuando crezca, exhala cuando se encoja.</p>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Respirador Rítmico</h3>
+                    <p class="text-sm text-slate-500 mb-8">Sigue el círculo: Inhala cuando crezca de tamaño, exhala cuando se encoja.</p>
                     
                     <div class="relative w-48 h-48 flex items-center justify-center mb-8">
                         <div class="absolute w-full h-full bg-brand-100 rounded-full animate-breathe"></div>
@@ -341,7 +558,7 @@
                         </div>
                         <div>
                             <h4 class="font-bold text-slate-800">Regla 20-20-20</h4>
-                            <p class="text-sm text-slate-600 mt-1">Cada 20 mins, mira un objeto a 6 metros (20 pies) durante 20 segundos. Alivia notablemente la fatiga visual.</p>
+                            <p class="text-sm text-slate-600 mt-1">Cada 20 mins, mira un objeto a 6 metros de distancia durante 20 segundos. Alivia instantáneamente la fatiga visual.</p>
                         </div>
                     </div>
 
@@ -351,8 +568,8 @@
                             <i class="fa-solid fa-person-walking"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-slate-800">Estiramiento de Cuello</h4>
-                            <p class="text-sm text-slate-600 mt-1">Inclina tu cabeza suavemente hacia un hombro y sostén 15s. Repite en el otro lado para liberar estrés cervical.</p>
+                            <h4 class="font-bold text-slate-800">Liberación Cervical</h4>
+                            <p class="text-sm text-slate-600 mt-1">Inclina tu cabeza de forma suave hacia un lado y luego al otro. Ayuda a relajar la tensión acumulada por posturas sedentarias.</p>
                         </div>
                     </div>
 
@@ -362,25 +579,25 @@
                             <i class="fa-solid fa-hands"></i>
                         </div>
                         <div>
-                            <h4 class="font-bold text-slate-800">Liberación de Muñecas</h4>
-                            <p class="text-sm text-slate-600 mt-1">Extiende tus brazos y haz círculos suaves con las muñecas hacia adentro y hacia afuera. Previene tensión de teclear.</p>
+                            <h4 class="font-bold text-slate-800">Estiramiento de Muñecas</h4>
+                            <p class="text-sm text-slate-600 mt-1">Gira suavemente tus muñecas y estira tus dedos. Previene dolores provocados por teclear o usar el ratón.</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Journal View -->
+        <!-- Diario de Reflexión -->
         <section id="journal-view" class="view-section max-w-4xl mx-auto px-4 py-8">
             <div class="mb-8">
-                <h2 class="text-2xl font-bold text-slate-800">Diario de Reflexión y Gratitud</h2>
-                <p class="text-slate-600 mt-2">Drenar tus pensamientos es una forma terapéutica de aliviar el estrés. Este diario se guarda en la nube y solo tú puedes verlo con tu PIN.</p>
+                <h2 class="text-2xl font-bold text-slate-800">Diario de Reflexión y Descarga Mental</h2>
+                <p class="text-slate-600 mt-2">Drenar tus preocupaciones en formato de diario ayuda a procesar las emociones complejas de estudiar y trabajar a la vez de forma saludable.</p>
             </div>
 
-            <!-- Input Area -->
+            <!-- Caja de Texto -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
-                <label for="journal-entry" class="block text-sm font-semibold text-slate-700 mb-2">¿Cómo te has sentido hoy o de qué estás agradecido?</label>
-                <textarea id="journal-entry" rows="4" placeholder="Hoy tuve bastante carga con el trabajo, pero logré estructurar el proyecto de la universidad..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm resize-none mb-4"></textarea>
+                <label for="journal-entry" class="block text-sm font-semibold text-slate-700 mb-2">¿Cómo estuvo tu día laboral/académico hoy? Expresa tus pensamientos libremente.</label>
+                <textarea id="journal-entry" rows="4" placeholder="Hoy me sentí algo abrumado por las entregas, pero logré avanzar bastante en la oficina..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm resize-none mb-4"></textarea>
                 
                 <div class="flex justify-end">
                     <button onclick="saveJournalEntry()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-6 py-2.5 rounded-xl transition flex items-center gap-2 text-sm shadow-md">
@@ -389,15 +606,77 @@
                 </div>
             </div>
 
-            <!-- History Area -->
+            <!-- Historial de Reflexión -->
             <div>
-                <h3 class="text-lg font-semibold text-slate-700 mb-4">Tus reflexiones guardadas en la nube</h3>
+                <h3 class="text-lg font-semibold text-slate-700 mb-4">Tus reflexiones guardadas en tu espacio en la nube</h3>
                 <div id="journal-history" class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <!-- Generado dinámicamente -->
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- MODAL PARA AGREGAR NUEVO EVENTO AL CALENDARIO -->
+    <div id="add-event-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-white w-full max-w-md p-6 rounded-3xl shadow-xl border border-slate-100 mx-4">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-slate-800">Añadir Actividad al Calendario</h3>
+                <button onclick="closeAddEventModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <div>
+                    <label for="event-title" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Descripción / Título</label>
+                    <input type="text" id="event-title" placeholder="Ej. Examen de Cálculo, Presentación del Sprint..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="event-day" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Día de la Semana</label>
+                        <select id="event-day" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="Lunes">Lunes</option>
+                            <option value="Martes">Martes</option>
+                            <option value="Miercoles">Miércoles</option>
+                            <option value="Jueves">Jueves</option>
+                            <option value="Viernes">Viernes</option>
+                            <option value="Sabado">Sábado</option>
+                            <option value="Domingo">Domingo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="event-time" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Hora Estimada</label>
+                        <input type="time" id="event-time" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="event-type" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">Tipo de Actividad</label>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button onclick="selectEventType('estudio')" id="event-type-estudio" class="event-type-btn py-2 px-3 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-1 bg-white hover:border-slate-300">
+                            📚 Estudio
+                        </button>
+                        <button onclick="selectEventType('trabajo')" id="event-type-trabajo" class="event-type-btn py-2 px-3 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-1 bg-white hover:border-slate-300">
+                            💼 Trabajo
+                        </button>
+                        <button onclick="selectEventType('personal')" id="event-type-personal" class="event-type-btn py-2 px-3 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-1 bg-white hover:border-slate-300">
+                            🏠 Personal
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex gap-3 pt-4">
+                    <button onclick="closeAddEventModal()" class="w-1/2 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-semibold transition">
+                        Cancelar
+                    </button>
+                    <button onclick="saveEventFromModal()" class="w-1/2 bg-brand-600 hover:bg-brand-700 text-white py-2.5 rounded-xl text-sm font-semibold transition shadow-md">
+                        Guardar Actividad
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Firebase Cloud Sync Integrations (v11 SDKs) -->
     <script type="module">
@@ -411,7 +690,12 @@
             pin: null,
             tasks: [],
             journal: [],
-            mood: null
+            mood: null,
+            events: [], // Calendario semanal
+            fixedSchedule: { // Horarios fijos de Trabajo y Universidad
+                work: { start: '', end: '', days: [] },
+                univ: { start: '', end: '', days: [] }
+            }
         };
 
         // Environment Credentials Setup with Safe Fallback
@@ -497,6 +781,11 @@
                     mood: window.state.mood,
                     tasks: window.state.tasks,
                     journal: window.state.journal,
+                    events: window.state.events || [],
+                    fixedSchedule: window.state.fixedSchedule || {
+                        work: { start: '', end: '', days: [] },
+                        univ: { start: '', end: '', days: [] }
+                    },
                     updatedAt: new Date().toISOString()
                 }, { merge: true });
                 updateCloudUI('synced');
@@ -535,7 +824,12 @@
                             { id: Date.now()+2, text: 'Revisar mi correo laboral y organizar pendientes', category: 'trabajo', done: false }
                         ],
                         journal: [],
-                        mood: null
+                        mood: null,
+                        events: [],
+                        fixedSchedule: {
+                            work: { start: '', end: '', days: [] },
+                            univ: { start: '', end: '', days: [] }
+                        }
                     };
                     localStorage.setItem(`equilibra_${normUsername}`, JSON.stringify(window.state));
                 }
@@ -562,6 +856,11 @@
                     window.state.tasks = data.tasks || [];
                     window.state.journal = data.journal || [];
                     window.state.mood = data.mood || null;
+                    window.state.events = data.events || [];
+                    window.state.fixedSchedule = data.fixedSchedule || {
+                        work: { start: '', end: '', days: [] },
+                        univ: { start: '', end: '', days: [] }
+                    };
                 } else {
                     // Create new user entry
                     window.state.username = username.trim();
@@ -572,6 +871,15 @@
                     ];
                     window.state.journal = [];
                     window.state.mood = null;
+                    window.state.events = [
+                        { id: Date.now()+10, title: 'Reunión de avance laboral', day: 'Lunes', time: '09:00', type: 'trabajo', done: false },
+                        { id: Date.now()+11, title: 'Clase de Programación', day: 'Lunes', time: '18:30', type: 'estudio', done: false },
+                        { id: Date.now()+12, title: 'Pausa para Estirarse / Caminar', day: 'Martes', time: '11:00', type: 'personal', done: false }
+                    ];
+                    window.state.fixedSchedule = {
+                        work: { start: '08:00', end: '17:00', days: ['Lu', 'Ma', 'Mi', 'Ju', 'Vi'] },
+                        univ: { start: '18:00', end: '22:00', days: ['Lu', 'Mi', 'Vi'] }
+                    };
 
                     await setDoc(userDocRef, {
                         username: window.state.username,
@@ -579,6 +887,8 @@
                         tasks: window.state.tasks,
                         journal: window.state.journal,
                         mood: window.state.mood,
+                        events: window.state.events,
+                        fixedSchedule: window.state.fixedSchedule,
                         createdAt: new Date().toISOString()
                     });
                 }
@@ -591,6 +901,11 @@
                         window.state.tasks = updated.tasks || [];
                         window.state.journal = updated.journal || [];
                         window.state.mood = updated.mood || null;
+                        window.state.events = updated.events || [];
+                        window.state.fixedSchedule = updated.fixedSchedule || {
+                            work: { start: '', end: '', days: [] },
+                            univ: { start: '', end: '', days: [] }
+                        };
                         
                         // Re-render current active screen cleanly
                         const activeSection = document.querySelector('.view-section.active');
@@ -633,6 +948,10 @@
 
     <!-- General UI Logic -->
     <script>
+        // Variables locales para modales
+        let currentSelectedDay = "Lunes";
+        let currentModalEventType = "estudio";
+
         // Utility: Show Custom Toast Notification without using alert()
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
@@ -683,9 +1002,8 @@
                 if (viewId === 'journal') renderJournal();
             } else {
                 // Light updating (mostly count or minor details)
-                if (viewId === 'dashboard' && document.getElementById('task-count')) {
-                    const pendingCount = window.state.tasks.filter(t => !t.done).length;
-                    document.getElementById('task-count').innerText = pendingCount;
+                if (viewId === 'dashboard') {
+                    updateDashboardCounters();
                 }
             }
         }
@@ -720,7 +1038,7 @@
 
         // Log out clean action
         function logout() {
-            window.state = { username: null, pin: null, tasks: [], journal: [], mood: null };
+            window.state = { username: null, pin: null, tasks: [], journal: [], mood: null, events: [], fixedSchedule: { work: { start: '', end: '', days: [] }, univ: { start: '', end: '', days: [] } } };
             document.getElementById('main-nav').classList.add('hidden');
             document.getElementById('username-input').value = '';
             document.getElementById('pin-input').value = '';
@@ -734,17 +1052,45 @@
             if (!window.state.username) return;
             document.getElementById('welcome-message').innerText = `¡Hola, ${window.state.username}!`;
             
-            const pendingCount = window.state.tasks.filter(t => !t.done).length;
-            document.getElementById('task-count').innerText = pendingCount;
+            // Sincronizar UI de los días fijados
+            syncFixedScheduleUI();
             
+            // Actualizar el planificador del día actual
+            selectCalendarDay(currentSelectedDay);
+            
+            // Actualizar contadores y estadísticas
+            updateDashboardCounters();
+
             // Set matching mood UI styling
             document.querySelectorAll('.mood-btn').forEach(btn => {
                 if (btn.dataset.val === window.state.mood) {
-                    btn.classList.add('bg-slate-100', 'ring-2', 'ring-brand-500', 'scale-110');
+                    btn.classList.add('bg-brand-100', 'text-brand-800', 'ring-2', 'ring-brand-500', 'scale-105', 'font-bold');
                 } else {
-                    btn.classList.remove('bg-slate-100', 'ring-2', 'ring-brand-500', 'scale-110');
+                    btn.classList.remove('bg-brand-100', 'text-brand-800', 'ring-2', 'ring-brand-500', 'scale-105', 'font-bold');
                 }
             });
+        }
+
+        function updateDashboardCounters() {
+            // Contar tareas e ítems del calendario
+            const totalTasks = window.state.tasks.length;
+            const completedTasks = window.state.tasks.filter(t => t.done).length;
+            const pendingTasks = totalTasks - completedTasks;
+
+            const totalEvents = window.state.events.length;
+            const completedEvents = window.state.events.filter(e => e.done).length;
+
+            const grandTotal = totalTasks + totalEvents;
+            const grandCompleted = completedTasks + completedEvents;
+
+            const percent = grandTotal > 0 ? Math.round((grandCompleted / grandTotal) * 100) : 0;
+
+            // Inyectar en interfaz
+            document.getElementById('stats-completed-count').innerText = `${grandCompleted} / ${grandTotal}`;
+            document.getElementById('stats-progress-bar').style.width = `${percent}%`;
+            document.getElementById('stats-progress-percent').innerText = `${percent}%`;
+            document.getElementById('stats-pending-tasks').innerText = pendingTasks;
+            document.getElementById('stats-journal-count').innerText = window.state.journal.length;
         }
 
         // Mood Handler
@@ -759,7 +1105,276 @@
             showToast(msg, 'info');
         }
 
-        // Tasks Logic Helpers
+        // ==========================================
+        // GESTOR DEL CALENDARIO SEMANAL INTERACTIVO
+        // ==========================================
+        function selectCalendarDay(dayName) {
+            currentSelectedDay = dayName;
+            
+            // Cambiar estados de botones de selección
+            document.querySelectorAll('.day-selector-btn').forEach(btn => {
+                const btnId = btn.id.replace('day-btn-', '');
+                if (btnId === dayName) {
+                    btn.className = "day-selector-btn py-3 rounded-xl text-center transition font-bold text-sm focus:outline-none bg-brand-600 text-white shadow-md shadow-brand-600/20";
+                } else {
+                    btn.className = "day-selector-btn py-3 rounded-xl text-center transition font-semibold text-sm focus:outline-none bg-slate-50 hover:bg-slate-100 text-slate-700 border border-slate-100";
+                }
+            });
+
+            document.getElementById('selected-day-label').innerText = dayName;
+            renderDayActivities();
+        }
+
+        function renderDayActivities() {
+            const container = document.getElementById('day-activities-container');
+            if (!container) return;
+
+            container.innerHTML = '';
+
+            // Filtrar eventos del calendario para el día seleccionado
+            const filteredEvents = window.state.events.filter(e => e.day === currentSelectedDay);
+            document.getElementById('selected-day-count').innerText = `${filteredEvents.length} actividad(es)`;
+
+            if (filteredEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-slate-50/50 rounded-2xl border border-dashed border-slate-200">
+                        <i class="fa-solid fa-calendar-minus text-slate-300 text-xl mb-1.5 block"></i>
+                        <p class="text-xs text-slate-400 font-medium">No hay actividades agendadas para el ${currentSelectedDay}.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Ordenar por hora
+            filteredEvents.sort((a,b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+
+            filteredEvents.forEach(evt => {
+                const isChecked = evt.done;
+                const card = document.createElement('div');
+                card.className = `p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
+                    isChecked 
+                    ? 'bg-slate-50 border-slate-200 opacity-60' 
+                    : evt.type === 'trabajo' 
+                      ? 'bg-amber-50/70 border-amber-100' 
+                      : evt.type === 'estudio' 
+                        ? 'bg-blue-50/70 border-blue-100' 
+                        : 'bg-teal-50/70 border-teal-100'
+                }`;
+
+                let typeLabel = evt.type === 'trabajo' ? '💼 Trabajo' : evt.type === 'estudio' ? '📚 Estudio' : '🏠 Personal';
+                let timeBadge = evt.time ? `<span class="bg-white/90 border border-slate-200 text-[10px] font-bold px-1.5 py-0.5 rounded-md text-slate-700 shrink-0"><i class="fa-regular fa-clock"></i> ${evt.time}</span>` : '';
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleEventDone(${evt.id})" class="w-5.5 h-5.5 rounded-lg border flex items-center justify-center transition shrink-0 ${
+                            isChecked 
+                            ? 'bg-brand-500 border-brand-500 text-white' 
+                            : 'bg-white border-slate-300 hover:border-brand-500 text-transparent hover:text-brand-500'
+                        }">
+                            <i class="fa-solid fa-check text-[10px]"></i>
+                        </button>
+                        <div>
+                            <p class="text-xs font-semibold ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">${evt.title}</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <span class="text-[9px] uppercase tracking-wider font-bold ${
+                                    evt.type === 'trabajo' ? 'text-amber-800' : evt.type === 'estudio' ? 'text-blue-800' : 'text-teal-800'
+                                }">${typeLabel}</span>
+                                ${timeBadge}
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="deleteEvent(${evt.id})" class="text-slate-300 hover:text-red-500 p-1.5 transition">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function toggleEventDone(id) {
+            const evt = window.state.events.find(e => e.id === id);
+            if (evt) {
+                evt.done = !evt.done;
+                renderDayActivities();
+                updateDashboardCounters();
+                window.saveToCloud();
+                if (evt.done) {
+                    showToast('¡Buen trabajo! Actividad marcada como completada.', 'success');
+                }
+            }
+        }
+
+        function deleteEvent(id) {
+            window.state.events = window.state.events.filter(e => e.id !== id);
+            renderDayActivities();
+            updateDashboardCounters();
+            window.saveToCloud();
+            showToast('Actividad eliminada del calendario.');
+        }
+
+        // CONTROLADORES DE MODAL
+        function openAddEventModal() {
+            document.getElementById('add-event-modal').classList.remove('hidden');
+            document.getElementById('event-title').value = '';
+            document.getElementById('event-day').value = currentSelectedDay;
+            document.getElementById('event-time').value = '08:00';
+            selectEventType('estudio');
+        }
+
+        function closeAddEventModal() {
+            document.getElementById('add-event-modal').classList.add('hidden');
+        }
+
+        function selectEventType(type) {
+            currentModalEventType = type;
+            document.querySelectorAll('.event-type-btn').forEach(btn => {
+                const btnType = btn.id.replace('event-type-', '');
+                if (btnType === type) {
+                    btn.className = "event-type-btn py-2 px-3 rounded-xl border text-xs font-bold transition flex items-center justify-center gap-1 bg-brand-500 text-white border-brand-500 shadow-sm";
+                } else {
+                    btn.className = "event-type-btn py-2 px-3 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-1 bg-white border-slate-200 hover:border-slate-300 text-slate-600";
+                }
+            });
+        }
+
+        function saveEventFromModal() {
+            const titleInput = document.getElementById('event-title');
+            const daySelected = document.getElementById('event-day').value;
+            const timeSelected = document.getElementById('event-time').value;
+
+            if (!titleInput.value.trim()) {
+                showToast('Introduce un título o descripción para el evento.', 'error');
+                return;
+            }
+
+            const newEvent = {
+                id: Date.now(),
+                title: titleInput.value.trim(),
+                day: daySelected,
+                time: timeSelected,
+                type: currentModalEventType,
+                done: false
+            };
+
+            if (!window.state.events) window.state.events = [];
+            window.state.events.push(newEvent);
+
+            closeAddEventModal();
+            selectCalendarDay(daySelected);
+            updateDashboardCounters();
+            window.saveToCloud();
+            showToast('Actividad agregada al calendario correctamente.');
+        }
+
+        // ==========================================
+        // GESTOR DE HORARIO FIJO (TRABAJO Y UNI)
+        // ==========================================
+        function toggleScheduleDay(type, dayCode) {
+            const schedule = window.state.fixedSchedule[type];
+            if (!schedule.days) schedule.days = [];
+
+            if (schedule.days.includes(dayCode)) {
+                schedule.days = schedule.days.filter(d => d !== dayCode);
+            } else {
+                schedule.days.push(dayCode);
+            }
+
+            syncFixedScheduleUI();
+            saveFixedSchedule();
+        }
+
+        function saveFixedSchedule() {
+            const workStart = document.getElementById('work-start').value;
+            const workEnd = document.getElementById('work-end').value;
+            const univStart = document.getElementById('univ-start').value;
+            const univEnd = document.getElementById('univ-end').value;
+
+            window.state.fixedSchedule.work.start = workStart;
+            window.state.fixedSchedule.work.end = workEnd;
+            window.state.fixedSchedule.univ.start = univStart;
+            window.state.fixedSchedule.univ.end = univEnd;
+
+            updateScheduleSummary();
+            window.saveToCloud();
+        }
+
+        function syncFixedScheduleUI() {
+            if (!window.state.fixedSchedule) {
+                window.state.fixedSchedule = {
+                    work: { start: '', end: '', days: [] },
+                    univ: { start: '', end: '', days: [] }
+                };
+            }
+
+            const sch = window.state.fixedSchedule;
+
+            // Inyectar horas
+            document.getElementById('work-start').value = sch.work.start || '';
+            document.getElementById('work-end').value = sch.work.end || '';
+            document.getElementById('univ-start').value = sch.univ.start || '';
+            document.getElementById('univ-end').value = sch.univ.end || '';
+
+            // Pintar botones de días del trabajo
+            const daysOfWeek = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sa', 'Do'];
+            daysOfWeek.forEach(day => {
+                const workBtn = document.getElementById(`work-day-${day}`);
+                if (workBtn) {
+                    if (sch.work.days && sch.work.days.includes(day)) {
+                        workBtn.className = "px-2 py-1 rounded-md text-[10px] font-bold bg-amber-500 text-white border-amber-600 shadow-sm";
+                    } else {
+                        workBtn.className = "px-2 py-1 rounded-md text-[10px] font-semibold bg-white text-slate-600 border-slate-200 hover:border-slate-300";
+                    }
+                }
+
+                const univBtn = document.getElementById(`univ-day-${day}`);
+                if (univBtn) {
+                    if (sch.univ.days && sch.univ.days.includes(day)) {
+                        univBtn.className = "px-2 py-1 rounded-md text-[10px] font-bold bg-blue-500 text-white border-blue-600 shadow-sm";
+                    } else {
+                        univBtn.className = "px-2 py-1 rounded-md text-[10px] font-semibold bg-white text-slate-600 border-slate-200 hover:border-slate-300";
+                    }
+                }
+            });
+
+            updateScheduleSummary();
+        }
+
+        function updateScheduleSummary() {
+            const sch = window.state.fixedSchedule;
+            const emptyText = document.getElementById('summary-empty-text');
+            const workTag = document.getElementById('summary-work-tag');
+            const workText = document.getElementById('summary-work-text');
+            const univTag = document.getElementById('summary-univ-tag');
+            const univText = document.getElementById('summary-univ-text');
+
+            let hasWork = sch.work.start && sch.work.end && sch.work.days && sch.work.days.length > 0;
+            let hasUniv = sch.univ.start && sch.univ.end && sch.univ.days && sch.univ.days.length > 0;
+
+            if (hasWork || hasUniv) {
+                emptyText.classList.add('hidden');
+            } else {
+                emptyText.classList.remove('hidden');
+            }
+
+            if (hasWork) {
+                workTag.classList.remove('hidden');
+                workText.innerText = `${sch.work.start} - ${sch.work.end} (${sch.work.days.join(',')})`;
+            } else {
+                workTag.classList.add('hidden');
+            }
+
+            if (hasUniv) {
+                univTag.classList.remove('hidden');
+                univText.innerText = `${sch.univ.start} - ${sch.univ.end} (${sch.univ.days.join(',')})`;
+            } else {
+                univTag.classList.add('hidden');
+            }
+        }
+
+
+        // ==========================================
+        // GESTOR DE TAREAS GENERALES
+        // ==========================================
         function getCategoryIcon(category) {
             switch(category) {
                 case 'estudio': return '📚';
@@ -785,12 +1400,12 @@
                 pendingContainer.innerHTML = `
                     <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-center text-sm text-emerald-800">
                         <i class="fa-solid fa-circle-check text-lg mb-1 block"></i>
-                        ¡Libre de pendientes! Tómate un respiro bien merecido.
+                        ¡Libre de tareas generales! Disfruta tu tiempo libre.
                     </div>
                 `;
             }
             if (completed.length === 0) {
-                completedContainer.innerHTML = '<p class="text-sm text-slate-400 italic">No hay tareas completadas todavía.</p>';
+                completedContainer.innerHTML = '<p class="text-sm text-slate-400 italic">No tienes tareas completadas todavía.</p>';
             }
 
             // Draw Pending
@@ -849,6 +1464,7 @@
 
             input.value = '';
             renderTasks();
+            updateDashboardCounters();
             window.saveToCloud();
             showToast('Tarea agregada exitosamente.');
         }
@@ -858,6 +1474,7 @@
             if (task) {
                 task.done = !task.done;
                 renderTasks();
+                updateDashboardCounters();
                 window.saveToCloud();
                 if (task.done) {
                     showToast('¡Increíble! Una carga menos hoy.', 'success');
@@ -868,11 +1485,14 @@
         function deleteTask(id) {
             window.state.tasks = window.state.tasks.filter(t => t.id !== id);
             renderTasks();
+            updateDashboardCounters();
             window.saveToCloud();
             showToast('Tarea eliminada.');
         }
 
-        // Breathing Session Controller
+        // ==========================================
+        // PAUSAS ACTIVAS Y RESPIRACIÓN GUIADA
+        // ==========================================
         let breatheInterval;
         function startBreathingSession() {
             const timerDisplay = document.getElementById('breathe-timer');
@@ -880,15 +1500,15 @@
             if (!timerDisplay || !breatheText) return;
 
             timerDisplay.classList.remove('hidden');
-            let timeLeft = 60; // 1 Minute Session
+            let timeLeft = 60; // Sesión de 1 minuto
             clearInterval(breatheInterval);
 
-            showToast('Iniciando ciclo de respiración. Sigue el ritmo visual.', 'info');
+            showToast('Iniciando ciclo de respiración. Sigue el ritmo visual del círculo.', 'info');
 
             breatheInterval = setInterval(() => {
                 timeLeft--;
                 
-                // Track 8 seconds breath rhythm (4 seconds Inhale, 4 seconds Exhale)
+                // Seguimiento del ciclo de 8 segundos (4 segundos inhalar, 4 exhalar)
                 let cycle = timeLeft % 8;
                 if (cycle >= 4) {
                     breatheText.innerText = "Inhala...";
@@ -900,7 +1520,7 @@
                     breatheText.parentElement.classList.remove('bg-teal-600');
                 }
 
-                // Format Time Display
+                // Formatear el temporizador
                 let m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
                 let s = (timeLeft % 60).toString().padStart(2, '0');
                 timerDisplay.innerText = `${m}:${s}`;
@@ -911,12 +1531,14 @@
                     timerDisplay.classList.add('hidden');
                     breatheText.innerText = "Respira";
                     breatheText.parentElement.classList.add('bg-brand-500');
-                    showToast('Sesión de respiración concluida. ¡Te felicito!', 'success');
+                    showToast('Sesión de respiración concluida. ¡Te felicitamos por tomarte este tiempo!', 'success');
                 }
             }, 1000);
         }
 
-        // Journal Reflexive Logic
+        // ==========================================
+        // DIARIO DE REFLEXIÓN
+        // ==========================================
         function renderJournal() {
             const container = document.getElementById('journal-history');
             if (!container) return;
@@ -926,13 +1548,13 @@
                 container.innerHTML = `
                     <div class="col-span-2 bg-purple-50 border border-purple-100 rounded-2xl p-6 text-center text-sm text-purple-900">
                         <i class="fa-solid fa-feather-pointed text-2xl mb-2 block text-purple-500 animate-bounce"></i>
-                        Tu diario está en blanco. Escribir lo que sientes o listar cosas por las que estás agradecido reduce la ansiedad. Escribe tu primera reflexión arriba.
+                        Tu diario está vacío en este momento. Escribir lo que sientes o listar cosas por las que estás agradecido reduce la ansiedad. Escribe tu primera reflexión arriba.
                     </div>
                 `;
                 return;
             }
 
-            // Display newest first
+            // Mostrar el más nuevo primero
             const sorted = [...window.state.journal].sort((a,b) => b.id - a.id);
 
             sorted.forEach(entry => {
@@ -976,6 +1598,7 @@
 
             textarea.value = '';
             renderJournal();
+            updateDashboardCounters();
             window.saveToCloud();
             showToast('Reflexión guardada de manera segura en la nube.');
         }
@@ -983,19 +1606,20 @@
         function deleteJournalEntry(id) {
             window.state.journal = window.state.journal.filter(entry => entry.id !== id);
             renderJournal();
+            updateDashboardCounters();
             window.saveToCloud();
             showToast('Nota de diario eliminada.');
         }
 
-        // DOM Observers and Key Triggers
+        // DOM Observers y accesos directos
         window.onload = () => {
-            // Trigger login via enter key on pin
+            // Logearse con Enter en el PIN
             document.getElementById('pin-input').addEventListener('keypress', function (e) {
                 if (e.key === 'Enter') {
                     login();
                 }
             });
-            // Task entry shortcut
+            // Añadir tareas con Enter
             document.getElementById('new-task-input').addEventListener('keypress', function (e) {
                 if (e.key === 'Enter') {
                     addTask();
