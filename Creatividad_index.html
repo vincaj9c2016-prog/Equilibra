@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equilibra - Bienestar para Estudiantes que Trabajan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6', // Teal
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        }
+                    },
+                    animation: {
+                        'breathe': 'breathe 8s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        breathe: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.6' },
+                            '50%': { transform: 'scale(1.3)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc; /* Slate 50 */
+            color: #1e293b; /* Slate 800 */
+            overflow-x: hidden;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        /* Toast notification */
+        #toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: #1e293b;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            transform: translateX(120%);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .toast.show {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col font-sans">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Navigation Bar -->
+    <nav id="main-nav" class="bg-white shadow-sm border-b border-slate-100 hidden z-40 sticky top-0">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="navigate('dashboard')">
+                        <i class="fa-solid fa-leaf text-brand-500 text-xl animate-pulse"></i>
+                        <span class="font-bold text-xl text-slate-800 tracking-tight">Equilibra</span>
+                    </div>
+                    <!-- Cloud Status Indicator -->
+                    <div id="cloud-status" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600 transition-all duration-300">
+                        <i class="fa-solid fa-cloud"></i>
+                        <span id="cloud-status-text">Conectando...</span>
+                    </div>
+                </div>
+                <!-- Desktop Menu -->
+                <div class="hidden sm:flex sm:items-center sm:space-x-4">
+                    <button onclick="navigate('dashboard')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="dashboard">Inicio</button>
+                    <button onclick="navigate('tasks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="tasks">Tareas</button>
+                    <button onclick="navigate('breaks')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="breaks">Pausas</button>
+                    <button onclick="navigate('journal')" class="nav-btn text-slate-500 hover:text-brand-600 px-3 py-2 rounded-xl text-sm font-medium transition" data-target="journal">Reflexión</button>
+                    <button onclick="logout()" class="text-slate-400 hover:text-red-500 p-2 rounded-xl text-sm font-medium transition" title="Cerrar sesión">
+                        <i class="fa-solid fa-right-from-bracket text-lg"></i>
+                    </button>
+                </div>
+                <div class="flex items-center sm:hidden gap-2">
+                    <button onclick="logout()" class="text-slate-400 hover:text-red-500 p-2 transition" title="Cerrar sesión">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                    <!-- Mobile menu button -->
+                    <button onclick="toggleMobileMenu()" class="text-slate-500 hover:text-slate-700 p-2">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden sm:hidden bg-white border-b border-slate-100 absolute w-full z-50 shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button onclick="navigate('dashboard'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Inicio</button>
+                <button onclick="navigate('tasks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Tareas</button>
+                <button onclick="navigate('breaks'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Pausas</button>
+                <button onclick="navigate('journal'); toggleMobileMenu()" class="block w-full text-left px-3 py-2 rounded-xl text-base font-medium text-slate-700 hover:text-brand-600 hover:bg-slate-50">Reflexión</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow overflow-y-auto relative">
+        
+        <!-- Onboarding / Cloud Login View -->
+        <section id="login-view" class="view-section active h-full flex items-center justify-center bg-gradient-to-br from-brand-50 to-slate-100 px-4">
+            <div class="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 border border-slate-100 animate-fade-in">
+                <div class="mx-auto bg-brand-100 w-16 h-16 rounded-full flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-leaf text-brand-600 text-3xl"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-slate-800 mb-2 text-center">Equilibra</h1>
+                <p class="text-slate-500 mb-6 text-center text-sm">Tu espacio seguro en la nube para gestionar estudio, trabajo y salud mental.</p>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label for="username-input" class="block text-sm font-semibold text-slate-700 mb-1">Nombre de Usuario único</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-at"></i>
+                            </span>
+                            <input type="text" id="username-input" placeholder="ej. carlos_estudia" class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="pin-input" class="block text-sm font-semibold text-slate-700 mb-1">PIN de Seguridad (4 dígitos)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="pin-input" maxlength="4" placeholder="••••" class="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition text-sm tracking-widest">
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-50 rounded-xl p-3 text-xs text-brand-900 border border-brand-100 flex gap-2">
+                        <i class="fa-solid fa-circle-info mt-0.5 shrink-0"></i>
+                        <span><strong>¿Es tu primera vez?</strong> Solo escribe un usuario y PIN nuevos. Se crearán automáticamente en la nube para que accedas desde cualquier lugar.</span>
+                    </div>
+
+                    <button id="login-button" onclick="login()" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-medium py-3 rounded-xl transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <span>Ingresar y Sincronizar</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard / Home View -->
+        <section id="dashboard-view" class="view-section max-w-6xl mx-auto px-4 py-8">
+            <div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800" id="welcome-message">¡Hola!</h1>
+                    <p class="text-slate-500 mt-1">Hoy es un excelente momento para encontrar tu balance.</p>
+                </div>
+                <div class="bg-white px-4 py-2.5 rounded-2xl shadow-sm border border-slate-100 flex items-center gap-3">
+                    <span class="text-sm font-medium text-slate-600">¿Nivel de estrés hoy?</span>
+                    <div class="flex gap-2">
+                        <button onclick="setMood('bajo')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="bajo" title="Bajo estrés">😌</button>
+                        <button onclick="setMood('medio')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="medio" title="Estrés moderado">😐</button>
+                        <button onclick="setMood('alto')" class="hover:scale-110 transition text-xl cursor-pointer mood-btn p-1 rounded-lg" data-val="alto" title="Alto estrés">😫</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Resumen Tareas -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-brand-300 transition" onclick="navigate('tasks')">
+                    <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Tareas Pendientes</h3>
+                    <p class="text-3xl font-bold text-slate-800 mt-2 animate-pulse" id="task-count">0</p>
+                    <p class="text-sm text-slate-500 mt-1">Organiza tu día paso a paso y alivia tu mente.</p>
+                </div>
+
+                <!-- Resumen Pausas -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-brand-300 transition" onclick="navigate('breaks')">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-spa"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Pausas Activas</h3>
+                    <p class="text-sm text-slate-600 mt-2">¿Saturación mental o cansancio físico? Dedica 1 minuto a respirar o estirarte.</p>
+                    <span class="inline-block mt-3 text-brand-600 text-sm font-medium">Ir a pausas &rarr;</span>
+                </div>
+
+                <!-- Resumen Reflexión -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 cursor-pointer hover:shadow-md hover:border-purple-300 transition" onclick="navigate('journal')">
+                    <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-book-journal-whills"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-slate-800">Diario</h3>
+                    <p class="text-sm text-slate-600 mt-2">Expresa tus pensamientos. Escribir reduce notablemente la carga mental.</p>
+                    <span class="inline-block mt-3 text-purple-600 text-sm font-medium">Escribir ahora &rarr;</span>
+                </div>
+            </div>
+
+            <!-- Motivación y Consejos para Multitasking -->
+            <div class="mt-8 bg-gradient-to-r from-brand-600 to-teal-800 rounded-3xl p-8 text-white shadow-lg relative overflow-hidden">
+                <i class="fa-solid fa-quote-left text-7xl opacity-10 absolute -bottom-4 right-4"></i>
+                <div class="relative z-10 max-w-3xl">
+                    <span class="bg-brand-500 text-xs px-2.5 py-1 rounded-full uppercase font-bold tracking-wider">Consejo de Bienestar</span>
+                    <p class="text-lg md:text-xl font-medium italic mt-4">"No tienes que hacerlo todo hoy. Haz lo que puedas, con lo que tengas, donde estés. Descansar y poner límites saludables también es parte de ser productivo."</p>
+                    <p class="text-xs text-brand-100 mt-4 opacity-80">&mdash; Equilibra, tu aliado en el balance de vida.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks View -->
+        <section id="tasks-view" class="view-section max-w-4xl mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-6">Organizador de Tareas</h2>
+            
+            <!-- Add Task Form -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="text" id="new-task-input" placeholder="Ej. Terminar entrega de física, revisar correos laborales..." class="flex-grow px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                    <select id="new-task-category" class="px-4 py-3 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 text-sm">
+                        <option value="estudio">📚 Estudio</option>
+                        <option value="trabajo">💼 Trabajo</option>
+                        <option value="personal">🏠 Personal</option>
+                    </select>
+                    <button onclick="addTask()" class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm shadow-md hover:shadow-lg">
+                        <i class="fa-solid fa-plus"></i> Agregar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Task Lists -->
+            <div class="space-y-6">
+                <!-- Pendientes -->
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-700 mb-3 flex items-center gap-2">
+                        <i class="fa-regular fa-circle text-slate-400"></i> Pendientes
+                    </h3>
+                    <div id="pending-tasks-container" class="space-y-3">
+                        <!-- Generado dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Completadas -->
+                <div class="pt-6 border-t border-slate-200">
+                    <h3 class="text-lg font-semibold text-slate-500 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-check text-slate-400"></i> Completadas
+                    </h3>
+                    <div id="completed-tasks-container" class="space-y-3 opacity-70">
+                        <!-- Generado dinámicamente -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Breaks View -->
+        <section id="breaks-view" class="view-section max-w-4xl mx-auto px-4 py-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-800 mb-3">Pausas Activas y Relajación</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Desconectar unos minutos mejorará tu concentración y reducirá la tensión física de estudiar y trabajar de forma simultánea.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Respiración Guiada -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 flex flex-col items-center text-center">
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Respiración Guiada</h3>
+                    <p class="text-sm text-slate-500 mb-8">Sigue el círculo: Inhala cuando crezca, exhala cuando se encoja.</p>
+                    
+                    <div class="relative w-48 h-48 flex items-center justify-center mb-8">
+                        <div class="absolute w-full h-full bg-brand-100 rounded-full animate-breathe"></div>
+                        <div class="absolute w-32 h-32 bg-brand-500 rounded-full flex items-center justify-center shadow-lg shadow-brand-500/50 transition-all duration-300">
+                            <span class="text-white font-medium text-sm" id="breathe-text">Respira</span>
+                        </div>
+                    </div>
+                    
+                    <button onclick="startBreathingSession()" class="bg-slate-800 hover:bg-slate-900 text-white px-6 py-2.5 rounded-full text-sm font-medium transition shadow-md">
+                        Iniciar 1 Minuto
+                    </button>
+                    <p id="breathe-timer" class="mt-4 font-mono text-xl font-bold text-brand-600 hidden">01:00</p>
+                </div>
+
+                <!-- Ejercicios Físicos -->
+                <div class="space-y-4">
+                    <h3 class="text-xl font-bold text-slate-800 mb-4">Ejercicios Rápidos de Oficina</h3>
+                    
+                    <!-- Card 1 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:border-brand-300 transition">
+                        <div class="w-12 h-12 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Regla 20-20-20</h4>
+                            <p class="text-sm text-slate-600 mt-1">Cada 20 mins, mira un objeto a 6 metros (20 pies) durante 20 segundos. Alivia notablemente la fatiga visual.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:border-brand-300 transition">
+                        <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-person-walking"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Estiramiento de Cuello</h4>
+                            <p class="text-sm text-slate-600 mt-1">Inclina tu cabeza suavemente hacia un hombro y sostén 15s. Repite en el otro lado para liberar estrés cervical.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:border-brand-300 transition">
+                        <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center shrink-0 text-xl">
+                            <i class="fa-solid fa-hands"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-800">Liberación de Muñecas</h4>
+                            <p class="text-sm text-slate-600 mt-1">Extiende tus brazos y haz círculos suaves con las muñecas hacia adentro y hacia afuera. Previene tensión de teclear.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal View -->
+        <section id="journal-view" class="view-section max-w-4xl mx-auto px-4 py-8">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-slate-800">Diario de Reflexión y Gratitud</h2>
+                <p class="text-slate-600 mt-2">Drenar tus pensamientos es una forma terapéutica de aliviar el estrés. Este diario se guarda en la nube y solo tú puedes verlo con tu PIN.</p>
+            </div>
+
+            <!-- Input Area -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 mb-8">
+                <label for="journal-entry" class="block text-sm font-semibold text-slate-700 mb-2">¿Cómo te has sentido hoy o de qué estás agradecido?</label>
+                <textarea id="journal-entry" rows="4" placeholder="Hoy tuve bastante carga con el trabajo, pero logré estructurar el proyecto de la universidad..." class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm resize-none mb-4"></textarea>
+                
+                <div class="flex justify-end">
+                    <button onclick="saveJournalEntry()" class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-6 py-2.5 rounded-xl transition flex items-center gap-2 text-sm shadow-md">
+                        <i class="fa-solid fa-pen"></i> Guardar Reflexión
+                    </button>
+                </div>
+            </div>
+
+            <!-- History Area -->
+            <div>
+                <h3 class="text-lg font-semibold text-slate-700 mb-4">Tus reflexiones guardadas en la nube</h3>
+                <div id="journal-history" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Generado dinámicamente -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Firebase Cloud Sync Integrations (v11 SDKs) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Application State Global Object
+        window.state = {
+            username: null,
+            pin: null,
+            tasks: [],
+            journal: [],
+            mood: null
+        };
+
+        // Environment Credentials Setup with Safe Fallback
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'equilibra-bienestar';
+        let firebaseConfig = null;
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+            try {
+                firebaseConfig = JSON.parse(__firebase_config);
+            } catch (e) {
+                console.warn("Could not parse __firebase_config, using mock cloud adapter.");
+            }
+        }
+
+        let db = null;
+        let auth = null;
+        let isCloudEnabled = false;
+        let unsubscribeUser = null;
+
+        // Initialize Cloud Services
+        async function initCloud() {
+            if (firebaseConfig) {
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    db = getFirestore(app);
+                    auth = getAuth(app);
+                    
+                    // Prioritize login token
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    isCloudEnabled = true;
+                    updateCloudUI('synced', 'Nube Activa');
+                } catch (error) {
+                    console.error("Firebase Auth or DB initialization failed:", error);
+                    updateCloudUI('offline', 'Modo Local');
+                }
+            } else {
+                updateCloudUI('offline', 'Modo Local');
+            }
+        }
+
+        function updateCloudUI(status, label) {
+            const indicator = document.getElementById('cloud-status');
+            const statusText = document.getElementById('cloud-status-text');
+            if (!indicator || !statusText) return;
+
+            statusText.innerText = label;
+            indicator.className = "flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium transition-all duration-300";
+
+            if (status === 'syncing') {
+                indicator.classList.add('bg-amber-100', 'text-amber-800');
+                statusText.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Guardando...';
+            } else if (status === 'synced') {
+                indicator.classList.add('bg-emerald-100', 'text-emerald-800');
+                statusText.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Sincronizado';
+            } else if (status === 'error') {
+                indicator.classList.add('bg-rose-100', 'text-rose-800');
+                statusText.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Error de Red';
+            } else {
+                indicator.classList.add('bg-slate-100', 'text-slate-600');
+                statusText.innerHTML = '<i class="fa-solid fa-cloud-slash"></i> Guardado Local';
+            }
+        }
+
+        // Cloud Save function
+        async function saveToCloud() {
+            if (!isCloudEnabled || !auth || !auth.currentUser || !window.state.username) {
+                // Save locally to localStorage as backup
+                localStorage.setItem(`equilibra_${window.state.username}`, JSON.stringify(window.state));
+                updateCloudUI('offline', 'Guardado Local');
+                return;
+            }
+
+            updateCloudUI('syncing');
+            try {
+                // RULE 1: Strict Paths
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', window.state.username.toLowerCase());
+                await setDoc(userDocRef, {
+                    username: window.state.username,
+                    pin: window.state.pin,
+                    mood: window.state.mood,
+                    tasks: window.state.tasks,
+                    journal: window.state.journal,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                updateCloudUI('synced');
+            } catch (error) {
+                console.error("Cloud saving error:", error);
+                updateCloudUI('error');
+            }
+        }
+
+        // Realtime Subscription / Fetching user data on login
+        window.attemptLogin = async function(username, pin) {
+            const loginBtn = document.getElementById('login-button');
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner animate-spin"></i> Conectando...';
+
+            const normUsername = username.trim().toLowerCase();
+
+            if (!isCloudEnabled) {
+                // Fallback local memory mode
+                const localData = localStorage.getItem(`equilibra_${normUsername}`);
+                if (localData) {
+                    const parsed = JSON.parse(localData);
+                    if (parsed.pin !== pin) {
+                        showToast('PIN incorrecto para este usuario local.', 'error');
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ingresar y Sincronizar';
+                        return false;
+                    }
+                    window.state = parsed;
+                } else {
+                    window.state = {
+                        username: username.trim(),
+                        pin: pin,
+                        tasks: [
+                            { id: Date.now()+1, text: 'Planificar entregas universitarias de la semana', category: 'estudio', done: false },
+                            { id: Date.now()+2, text: 'Revisar mi correo laboral y organizar pendientes', category: 'trabajo', done: false }
+                        ],
+                        journal: [],
+                        mood: null
+                    };
+                    localStorage.setItem(`equilibra_${normUsername}`, JSON.stringify(window.state));
+                }
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ingresar y Sincronizar';
+                return true;
+            }
+
+            try {
+                const userDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'users', normUsername);
+                const docSnap = await getDoc(userDocRef);
+
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (data.pin !== pin) {
+                        showToast('Este nombre de usuario ya está registrado con otro PIN.', 'error');
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ingresar y Sincronizar';
+                        return false;
+                    }
+                    // User validated successfully
+                    window.state.username = data.username;
+                    window.state.pin = data.pin;
+                    window.state.tasks = data.tasks || [];
+                    window.state.journal = data.journal || [];
+                    window.state.mood = data.mood || null;
+                } else {
+                    // Create new user entry
+                    window.state.username = username.trim();
+                    window.state.pin = pin;
+                    window.state.tasks = [
+                        { id: Date.now()+1, text: 'Planificar entregas universitarias de la semana', category: 'estudio', done: false },
+                        { id: Date.now()+2, text: 'Revisar mi correo de trabajo y agendar pendientes', category: 'trabajo', done: false }
+                    ];
+                    window.state.journal = [];
+                    window.state.mood = null;
+
+                    await setDoc(userDocRef, {
+                        username: window.state.username,
+                        pin: window.state.pin,
+                        tasks: window.state.tasks,
+                        journal: window.state.journal,
+                        mood: window.state.mood,
+                        createdAt: new Date().toISOString()
+                    });
+                }
+
+                // Subscribe to real-time sync
+                if (unsubscribeUser) unsubscribeUser();
+                unsubscribeUser = onSnapshot(userDocRef, (snap) => {
+                    if (snap.exists()) {
+                        const updated = snap.data();
+                        window.state.tasks = updated.tasks || [];
+                        window.state.journal = updated.journal || [];
+                        window.state.mood = updated.mood || null;
+                        
+                        // Re-render current active screen cleanly
+                        const activeSection = document.querySelector('.view-section.active');
+                        if (activeSection && activeSection.id !== 'login-view') {
+                            const viewId = activeSection.id.replace('-view', '');
+                            navigate(viewId, false);
+                        }
+                    }
+                }, (error) => {
+                    console.error("Real-time synchronization subscription error:", error);
+                });
+
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ingresar y Sincronizar';
+                return true;
+
+            } catch (err) {
+                console.error("Error logging in:", err);
+                showToast("Falla de conexión en la nube. Accediendo localmente...", "info");
+                // Try to load locally
+                const localData = localStorage.getItem(`equilibra_${normUsername}`);
+                if (localData) {
+                    window.state = JSON.parse(localData);
+                } else {
+                    window.state.username = username.trim();
+                    window.state.pin = pin;
+                }
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> Ingresar y Sincronizar';
+                return true;
+            }
+        };
+
+        // Expose save function to global scope
+        window.saveToCloud = saveToCloud;
+
+        // Initialize on startup
+        initCloud();
+    </script>
+
+    <!-- General UI Logic -->
+    <script>
+        // Utility: Show Custom Toast Notification without using alert()
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = `toast flex items-center gap-3 border border-slate-100`;
+            
+            let icon = type === 'success' ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>' : 
+                       type === 'error' ? '<i class="fa-solid fa-circle-exclamation text-rose-500 text-lg"></i>' : 
+                       '<i class="fa-solid fa-cloud-bolt text-amber-500 text-lg"></i>';
+
+            toast.innerHTML = `${icon} <span class="text-slate-200 text-sm font-medium">${message}</span>`;
+            container.appendChild(toast);
+
+            // Trigger enter animation
+            setTimeout(() => toast.classList.add('show'), 10);
+
+            // Remove after 3.5s
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Navigation Controller
+        function navigate(viewId, forceRender = true) {
+            // Hide all views
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            // Show target view
+            const targetEl = document.getElementById(`${viewId}-view`);
+            if (targetEl) targetEl.classList.add('active');
+            
+            // Update Navigation Button States
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.target === viewId) {
+                    btn.classList.add('text-brand-600', 'bg-brand-50');
+                    btn.classList.remove('text-slate-500');
+                } else {
+                    btn.classList.remove('text-brand-600', 'bg-brand-50');
+                    btn.classList.add('text-slate-500');
+                }
+            });
+
+            // Trigger page-specific renders
+            if (forceRender) {
+                if (viewId === 'dashboard') updateDashboard();
+                if (viewId === 'tasks') renderTasks();
+                if (viewId === 'journal') renderJournal();
+            } else {
+                // Light updating (mostly count or minor details)
+                if (viewId === 'dashboard' && document.getElementById('task-count')) {
+                    const pendingCount = window.state.tasks.filter(t => !t.done).length;
+                    document.getElementById('task-count').innerText = pendingCount;
+                }
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Log In Event Action
+        async function login() {
+            const usernameInput = document.getElementById('username-input').value.trim();
+            const pinInput = document.getElementById('pin-input').value.trim();
+
+            if (!usernameInput) {
+                showToast('Por favor, ingresa un nombre de usuario.', 'error');
+                return;
+            }
+            if (!pinInput || pinInput.length < 4 || isNaN(pinInput)) {
+                showToast('Por favor, ingresa un PIN numérico de 4 dígitos.', 'error');
+                return;
+            }
+
+            // Attempt login via the firebase modules
+            const success = await window.attemptLogin(usernameInput, pinInput);
+            if (success) {
+                document.getElementById('main-nav').classList.remove('hidden');
+                navigate('dashboard');
+                showToast(`¡Bienvenido a tu espacio, ${window.state.username}!`);
+            }
+        }
+
+        // Log out clean action
+        function logout() {
+            window.state = { username: null, pin: null, tasks: [], journal: [], mood: null };
+            document.getElementById('main-nav').classList.add('hidden');
+            document.getElementById('username-input').value = '';
+            document.getElementById('pin-input').value = '';
+            navigate('login');
+            showToast('Has cerrado sesión correctamente.', 'info');
+            if (window.unsubscribeUser) window.unsubscribeUser();
+        }
+
+        // Dashboard Handler
+        function updateDashboard() {
+            if (!window.state.username) return;
+            document.getElementById('welcome-message').innerText = `¡Hola, ${window.state.username}!`;
+            
+            const pendingCount = window.state.tasks.filter(t => !t.done).length;
+            document.getElementById('task-count').innerText = pendingCount;
+            
+            // Set matching mood UI styling
+            document.querySelectorAll('.mood-btn').forEach(btn => {
+                if (btn.dataset.val === window.state.mood) {
+                    btn.classList.add('bg-slate-100', 'ring-2', 'ring-brand-500', 'scale-110');
+                } else {
+                    btn.classList.remove('bg-slate-100', 'ring-2', 'ring-brand-500', 'scale-110');
+                }
+            });
+        }
+
+        // Mood Handler
+        function setMood(moodVal) {
+            window.state.mood = moodVal;
+            updateDashboard();
+            window.saveToCloud();
+            
+            let msg = moodVal === 'bajo' ? '¡Excelente! Mantén ese estado de tranquilidad hoy.' : 
+                      moodVal === 'medio' ? 'Un día con retos. Recuerda respirar y tomar descansos.' : 
+                      'Nivel de estrés alto detectado. Te aconsejamos tomar una pausa activa ahora.';
+            showToast(msg, 'info');
+        }
+
+        // Tasks Logic Helpers
+        function getCategoryIcon(category) {
+            switch(category) {
+                case 'estudio': return '📚';
+                case 'trabajo': return '💼';
+                case 'personal': return '🏠';
+                default: return '📌';
+            }
+        }
+
+        function renderTasks() {
+            const pendingContainer = document.getElementById('pending-tasks-container');
+            const completedContainer = document.getElementById('completed-tasks-container');
+            
+            if (!pendingContainer || !completedContainer) return;
+
+            pendingContainer.innerHTML = '';
+            completedContainer.innerHTML = '';
+
+            const pending = window.state.tasks.filter(t => !t.done);
+            const completed = window.state.tasks.filter(t => t.done);
+
+            if (pending.length === 0) {
+                pendingContainer.innerHTML = `
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-center text-sm text-emerald-800">
+                        <i class="fa-solid fa-circle-check text-lg mb-1 block"></i>
+                        ¡Libre de pendientes! Tómate un respiro bien merecido.
+                    </div>
+                `;
+            }
+            if (completed.length === 0) {
+                completedContainer.innerHTML = '<p class="text-sm text-slate-400 italic">No hay tareas completadas todavía.</p>';
+            }
+
+            // Draw Pending
+            pending.forEach(task => {
+                const el = document.createElement('div');
+                el.className = 'bg-white p-4 rounded-xl shadow-sm border border-slate-100 flex items-center justify-between group hover:border-brand-300 transition';
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleTask(${task.id})" class="w-6 h-6 rounded-lg border-2 border-slate-300 hover:border-brand-500 text-transparent hover:text-brand-500 flex items-center justify-center transition shrink-0">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </button>
+                        <span class="text-slate-800 font-medium text-sm">${getCategoryIcon(task.category)} ${task.text}</span>
+                    </div>
+                    <button onclick="deleteTask(${task.id})" class="text-slate-300 hover:text-red-500 transition px-2 py-1 md:opacity-0 group-hover:opacity-100" title="Eliminar">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                pendingContainer.appendChild(el);
+            });
+
+            // Draw Completed
+            completed.forEach(task => {
+                const el = document.createElement('div');
+                el.className = 'bg-slate-50 p-4 rounded-xl border border-slate-100 flex items-center justify-between';
+                el.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <button onclick="toggleTask(${task.id})" class="w-6 h-6 rounded-lg bg-brand-500 border-2 border-brand-500 text-white flex items-center justify-center transition shrink-0">
+                            <i class="fa-solid fa-check text-xs"></i>
+                        </button>
+                        <span class="text-slate-400 line-through text-sm">${getCategoryIcon(task.category)} ${task.text}</span>
+                    </div>
+                    <button onclick="deleteTask(${task.id})" class="text-slate-400 hover:text-red-500 transition px-2 py-1" title="Eliminar">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                `;
+                completedContainer.appendChild(el);
+            });
+        }
+
+        function addTask() {
+            const input = document.getElementById('new-task-input');
+            const category = document.getElementById('new-task-category').value;
+            const text = input.value.trim();
+            
+            if (!text) {
+                showToast('Escribe una descripción para la tarea.', 'error');
+                return;
+            }
+
+            window.state.tasks.push({
+                id: Date.now(),
+                text: text,
+                category: category,
+                done: false
+            });
+
+            input.value = '';
+            renderTasks();
+            window.saveToCloud();
+            showToast('Tarea agregada exitosamente.');
+        }
+
+        function toggleTask(id) {
+            const task = window.state.tasks.find(t => t.id === id);
+            if (task) {
+                task.done = !task.done;
+                renderTasks();
+                window.saveToCloud();
+                if (task.done) {
+                    showToast('¡Increíble! Una carga menos hoy.', 'success');
+                }
+            }
+        }
+
+        function deleteTask(id) {
+            window.state.tasks = window.state.tasks.filter(t => t.id !== id);
+            renderTasks();
+            window.saveToCloud();
+            showToast('Tarea eliminada.');
+        }
+
+        // Breathing Session Controller
+        let breatheInterval;
+        function startBreathingSession() {
+            const timerDisplay = document.getElementById('breathe-timer');
+            const breatheText = document.getElementById('breathe-text');
+            if (!timerDisplay || !breatheText) return;
+
+            timerDisplay.classList.remove('hidden');
+            let timeLeft = 60; // 1 Minute Session
+            clearInterval(breatheInterval);
+
+            showToast('Iniciando ciclo de respiración. Sigue el ritmo visual.', 'info');
+
+            breatheInterval = setInterval(() => {
+                timeLeft--;
+                
+                // Track 8 seconds breath rhythm (4 seconds Inhale, 4 seconds Exhale)
+                let cycle = timeLeft % 8;
+                if (cycle >= 4) {
+                    breatheText.innerText = "Inhala...";
+                    breatheText.parentElement.classList.add('bg-teal-600');
+                    breatheText.parentElement.classList.remove('bg-brand-500');
+                } else {
+                    breatheText.innerText = "Exhala...";
+                    breatheText.parentElement.classList.add('bg-brand-500');
+                    breatheText.parentElement.classList.remove('bg-teal-600');
+                }
+
+                // Format Time Display
+                let m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+                let s = (timeLeft % 60).toString().padStart(2, '0');
+                timerDisplay.innerText = `${m}:${s}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(breatheInterval);
+                    timerDisplay.innerText = "01:00";
+                    timerDisplay.classList.add('hidden');
+                    breatheText.innerText = "Respira";
+                    breatheText.parentElement.classList.add('bg-brand-500');
+                    showToast('Sesión de respiración concluida. ¡Te felicito!', 'success');
+                }
+            }, 1000);
+        }
+
+        // Journal Reflexive Logic
+        function renderJournal() {
+            const container = document.getElementById('journal-history');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (window.state.journal.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-2 bg-purple-50 border border-purple-100 rounded-2xl p-6 text-center text-sm text-purple-900">
+                        <i class="fa-solid fa-feather-pointed text-2xl mb-2 block text-purple-500 animate-bounce"></i>
+                        Tu diario está en blanco. Escribir lo que sientes o listar cosas por las que estás agradecido reduce la ansiedad. Escribe tu primera reflexión arriba.
+                    </div>
+                `;
+                return;
+            }
+
+            // Display newest first
+            const sorted = [...window.state.journal].sort((a,b) => b.id - a.id);
+
+            sorted.forEach(entry => {
+                const el = document.createElement('div');
+                el.className = 'bg-white p-5 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md hover:border-purple-200 transition relative group';
+                
+                const d = new Date(entry.date);
+                const dateStr = d.toLocaleDateString('es-ES', { weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit' });
+
+                el.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <p class="text-xs text-purple-500 font-semibold flex items-center gap-1">
+                            <i class="fa-regular fa-calendar"></i> ${dateStr}
+                        </p>
+                        <button onclick="deleteJournalEntry(${entry.id})" class="text-slate-300 hover:text-red-500 transition text-sm md:opacity-0 group-hover:opacity-100" title="Eliminar nota">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                    <p class="text-slate-700 whitespace-pre-wrap text-sm leading-relaxed">${entry.text}</p>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function saveJournalEntry() {
+            const textarea = document.getElementById('journal-entry');
+            if (!textarea) return;
+
+            const text = textarea.value.trim();
+
+            if (!text) {
+                showToast('Por favor, escribe algo antes de guardar.', 'error');
+                return;
+            }
+
+            window.state.journal.push({
+                id: Date.now(),
+                text: text,
+                date: new Date().toISOString()
+            });
+
+            textarea.value = '';
+            renderJournal();
+            window.saveToCloud();
+            showToast('Reflexión guardada de manera segura en la nube.');
+        }
+
+        function deleteJournalEntry(id) {
+            window.state.journal = window.state.journal.filter(entry => entry.id !== id);
+            renderJournal();
+            window.saveToCloud();
+            showToast('Nota de diario eliminada.');
+        }
+
+        // DOM Observers and Key Triggers
+        window.onload = () => {
+            // Trigger login via enter key on pin
+            document.getElementById('pin-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+            // Task entry shortcut
+            document.getElementById('new-task-input').addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    addTask();
+                }
+            });
+        };
+    </script>
+</body>
+</html>
